@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الرضا – أدوات منزلية فاخرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Intro Overlay -->
+  <div id="intro" class="intro" aria-hidden="true">
+    <div class="intro__content">
+      <div class="intro__ornament intro__ornament--top"></div>
+      <h1 class="intro__name">الرضا</h1>
+      <p class="intro__tagline">أدوات منزلية بجودة وأناقة</p>
+      <div class="intro__ornament intro__ornament--bottom"></div>
+    </div>
+  </div>
+
+  <!-- Main Wrapper -->
+  <div id="app" class="app app--hidden">
+
+    <!-- Header -->
+    <header class="header" role="banner">
+      <div class="header__bg-pattern"></div>
+      <div class="header__inner">
+        <div class="header__logo-wrap">
+          <div class="header__logo-mark">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="40" cy="40" r="38" stroke="var(--gold)" stroke-width="1.5" />
+              <circle cx="40" cy="40" r="30" stroke="var(--teal)" stroke-width="0.5" stroke-dasharray="3 3" />
+              <path d="M40 16 L44 30 L58 30 L47 38 L51 52 L40 44 L29 52 L33 38 L22 30 L36 30 Z" fill="var(--gold)"
+                opacity="0.15" />
+              <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Amiri" font-size="22"
+                fill="var(--navy)">ر</text>
+            </svg>
+          </div>
+          <div class="header__text">
+            <h1 class="header__brand">الرضا</h1>
+            <p class="header__subtitle">أدوات منزلية بجودة وأناقة</p>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="header__divider">
+          <span class="header__divider-line"></span>
+          <span class="header__divider-diamond"></span>
+          <span class="header__divider-line"></span>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-wrapper" role="search">
+          <div class="search-bar">
+            <svg class="search-bar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M17 17 L22 22" />
+            </svg>
+            <input id="searchInput" class="search-bar__input" type="search" placeholder="ابحث عن منتج..."
+              aria-label="البحث في المنتجات" autocomplete="off" />
+            <span class="search-bar__focus-ring"></span>
+          </div>
+        </div>
+
+
+        <!-- الفلتر -->
+        <div class="filter">
+
+          <select id="categoryFilter">
+
+            <option value="all">
+              كل الشركات
+            </option>
+
+            <option value="الاندلس">
+              الاندلس
+            </option>
+
+            <option value="السيف">
+              السيف
+            </option>
+
+            <option value="المنار">
+              المنار
+            </option>
+
+          </select>
+
+        </div>
+
+        <style>
+          .filter {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            cursor: pointer;
+          }
+
+          select {
+            padding: 12px;
+            width: 250px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            background: var(--cream)
+          }
+        </style>
+
+        <!-- Scroll cue -->
+        <div class="scroll-cue" aria-hidden="true">
+          <span class="scroll-cue__text">تصفّح المنتجات</span>
+          <span class="scroll-cue__arrow">
+            <svg viewBox="0 0 20 30" fill="none" stroke="var(--gold)" stroke-width="1.5">
+              <rect x="7" y="1" width="6" height="14" rx="3" stroke="var(--gold)" />
+              <circle cx="10" cy="6" r="2" fill="var(--gold)" class="scroll-cue__dot" />
+              <path d="M4 20 L10 27 L16 20" stroke="var(--navy)" stroke-width="1.5" />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Products Section -->
+    <main class="main" role="main">
+      <section class="products-section" aria-labelledby="products-heading">
+        <div class="section-header">
+          <span class="section-header__pre">مجموعتنا</span>
+          <h2 class="section-header__title" id="products-heading">المنتجات الفاخرة</h2>
+          <div class="section-header__ornament">
+            <span></span><span class="diamond"></span><span></span>
+          </div>
+        </div>
+
+        <div id="productsGrid" class="products-grid" role="list">
+          <!-- Cards injected by JS -->
+        </div>
+
+        <div id="noResults" class="no-results" aria-live="polite" hidden>
+          <svg viewBox="0 0 60 60" fill="none" stroke="var(--gold)" stroke-width="1" aria-hidden="true">
+            <circle cx="30" cy="30" r="28" />
+            <path d="M20 30 Q30 18 40 30 Q30 42 20 30Z" fill="var(--gold)" opacity="0.1" />
+          </svg>
+          <p>لا توجد نتائج للبحث</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer__inner">
+        <div class="footer__logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="25" cy="25" r="23" stroke="var(--gold)" stroke-width="1" />
+            <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Amiri" font-size="18"
+              fill="var(--gold)">ر</text>
+          </svg>
+        </div>
+        <p class="footer__brand">الرضا</p>
+        <p class="footer__copy">حقوق النشر © الرضا — جميع الحقوق محفوظة</p>
+      </div>
+    </footer>
+
+  </div><!-- /app -->
+
+  <!-- Scroll to Top -->
+  <button id="scrollTop" class="scroll-top" aria-label="العودة للأعلى" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script>
+
+const PRODUCTS_DATA = [
+  {
+    id: 1,
+    name: 'طقم سكاكين فاخر',
+    price: '4,340',
+    description: 'طقم سكاكين مصنوع من الفولاذ المقاوم للصدأ عيار 18/10 بمقابض خشبية أنيقة.',
+    category: 'الاندلس',
+    image: 'https://images.unsplash.com/photo-1593618998160-e34014e67546?w=600&q=80',
+  },
+  {
+    id: 2,
+    name: 'مجموعة أواني الطهي',
+    price: '7,890',
+    description: 'مجموعة كاملة من أواني الطهي المطلية بطبقة غير لاصقة عالية الجودة.',
+    category: 'المنار',
+    image: 'https://images.unsplash.com/photo-1584990347449-a5d9f800a783?w=600&q=80',
+  },
+  {
+    id: 3,
+    name: 'مكنسة كهربائية ذكية',
+    price: '6,250',
+    description: 'مكنسة كهربائية بقوة شفط استثنائية ومرشح HEPA للتنظيف العميق.',
+    category: 'الاندلس',
+    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',
+  },
+  {
+    id: 4,
+    name: 'مضخة هواء رقمية',
+    price: '1,650',
+    description: 'مضخة هواء رقمية متعددة الاستخدامات مع شاشة LCD وقياس ضغط دقيق.',
+    category: 'السيف',
+    image: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=600&q=80',
+  },
+  {
+    id: 5,
+    name: 'مجموعة عدة إصلاح كاملة',
+    price: '3,200',
+    description: 'حقيبة أدوات احترافية تحتوي على أكثر من 80 قطعة لكل متطلبات المنزل.',
+    category: 'الاندلس',
+    image: 'https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600&q=80',
+  },
+  {
+    id: 6,
+    name: 'ماكينة قهوة إيطالية',
+    price: '9,500',
+    description: 'ماكينة قهوة إسبريسو إيطالية الصنع بضغط 15 بار وبخار حليب متكامل.',
+    category: 'السيف',
+    image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80',
+  },
+  {
+    id: 7,
+    name: 'مكواة بخارية احترافية',
+    price: '2,180',
+    description: 'مكواة بخار قوية بخزان كبير وقاعدة سيراميك للانزلاق السلس على كل الأقمشة.',
+    category: 'المنار',
+    image: 'https://images.unsplash.com/photo-1558171813-b26b4e03a7c0?w=600&q=80',
+  },
+  {
+    id: 8,
+    name: 'منقي هواء HEPA',
+    price: '5,750',
+    description: 'منقي هواء ذكي بمرشح HEPA من الجيل الخامس يغطي مساحات تصل إلى 60 م².',
+    category: 'المنار',
+    image: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&q=80',
+  },
+  {
+    id: 9,
+    name: 'خلاط كهربائي قوي',
+    price: '3,800',
+    description: 'خلاط يدوي بمحرك 1000 واط وعشرة مستويات سرعة مع وعاء فولاذي.',
+    category: 'السيف',
+    image: 'https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=600&q=80',
+  },
+  {
+    id: 10,
+    name: 'مضخة مياه منزلية',
+    price: '4,990',
+    description: 'مضخة مياه صامتة عالية الكفاءة مثالية للري وضخ المياه في المنازل والحدائق.',
+    category: 'الاندلس',
+    image: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&q=80',
+  },
+];
+
+const WHATSAPP_NUMBER = "201012497103";
+
+const productsGrid = document.getElementById("productsGrid");
+const searchInput = document.getElementById("searchInput");
+const filter = document.getElementById("categoryFilter");
+const scrollTopBtn = document.getElementById("scrollTop");
+const intro = document.getElementById("intro");
+const app = document.getElementById("app");
+
+
+
+// render products
+
+PRODUCTS_DATA.forEach(product => {
+
+  const msg = encodeURIComponent(
+   ` مرحباً، أود الاستفسار عن "${product.name}" بسعر ${product.price} جنيه.`
+  );
+
+  productsGrid.innerHTML += `
+
+    <li class="product-card" data-category="${product.category}">
+
+      <div class="product-card__accent"></div>
+
+      <div class="product-card__image-wrap">
+        <img
+          src="${product.image}"
+          alt="${product.name}"
+          loading="lazy"
+        >
+
+        <span class="product-card__badge">
+          ${product.category}
+        </span>
+      </div>
+
+      <div class="product-card__body">
+
+        <h3 class="product-card__name">
+          ${product.name}
+        </h3>
+
+        <p class="product-card__desc">
+          ${product.description}
+        </p>
+
+        <div class="product-card__price-row">
+          <span class="product-card__price">
+            ${product.price}
+          </span>
+
+          <span class="product-card__currency">
+            جنيه مصري
+          </span>
+        </div>
+
+      </div>
+
+      <div class="product-card__footer">
+
+        <a
+          class="btn-whatsapp"
+          href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}"
+          target="_blank"
+        >
+          اطلب الآن عبر واتساب
+        </a>
+
+      </div>
+
+    </li>
+  `;
+});
+
+
+
+// intro animation
+
+setTimeout(() => {
+
+  intro.classList.add("intro--exit");
+
+  app.classList.remove("app--hidden");
+  app.classList.add("app--visible");
+
+  intro.addEventListener("transitionend", () => {
+    intro.remove();
+  });
+
+}, 2200);
+
+
+
+// search + filter
+
+function updateProducts() {
+
+  const search = searchInput.value.toLowerCase();
+  const selected = filter.value;
+
+  document.querySelectorAll(".product-card").forEach(card => {
+
+    const text = card.innerText.toLowerCase();
+    const category = card.dataset.category;
+
+    const show =
+      text.includes(search) &&
+      (selected === "all" || category === selected);
+
+    card.style.display = show ? "block" : "none";
+  });
+}
+
+searchInput.addEventListener("keyup", updateProducts);
+
+filter.addEventListener("change", updateProducts);
+
+
+
+// scroll to top
+
+window.addEventListener("scroll", () => {
+
+  scrollTopBtn.hidden = false;
+
+  scrollTopBtn.classList.toggle(
+    "scroll-top--visible",
+    window.scrollY > 300
+  );
+});
+
+scrollTopBtn.addEventListener("click", () => {
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+});
+  </script>
+  <style>
+
+    :root {
+      --navy: #0e1c2f;
+      --navy-mid: #1a2e47;
+      --navy-soft: #243a57;
+      --teal: #4ecdc4;
+      --teal-light: #7eddd6;
+      --teal-dark: #2fb3aa;
+      --gold: #c9a84c;
+      --gold-light: #e0c572;
+      --gold-pale: #f5edcf;
+      --white: #ffffff;
+      --off-white: #fafaf8;
+      --cream: #f7f4ee;
+      --text-dark: #1a1a1a;
+      --text-mid: #4a4a4a;
+      --text-soft: #8a8a8a;
+
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 36px;
+
+      --shadow-card: 0 4px 24px rgba(14, 28, 47, .07), 0 1px 4px rgba(14, 28, 47, .05);
+      --shadow-hover: 0 16px 48px rgba(14, 28, 47, .14), 0 4px 12px rgba(201, 168, 76, .10);
+      --shadow-gold: 0 0 0 2px rgba(201, 168, 76, .25);
+
+      --transition: 0.35s cubic-bezier(.25, .8, .25, 1);
+      --transition-fast: 0.2s cubic-bezier(.25, .8, .25, 1);
+      --transition-slow: 0.6s cubic-bezier(.25, .8, .25, 1);
+
+      --font-display: 'Amiri', serif;
+      --font-body: 'Tajawal', sans-serif;
+
+      --gap: clamp(16px, 3vw, 32px);
+    }
+
+    /* 1. Reset & Base
+─────────────────────────────── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--white);
+      color: var(--text-dark);
+      direction: rtl;
+      text-align: right;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: inherit;
+    }
+
+    /* 2. Intro Screen
+─────────────────────────────── */
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.7s cubic-bezier(.4, 0, .2, 1), transform 0.7s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .intro.intro--exit {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .intro__content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+      animation: introReveal 0.9s cubic-bezier(.2, .8, .3, 1) forwards;
+    }
+
+    .intro__name {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 10vw, 6rem);
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+      line-height: 1;
+      position: relative;
+    }
+
+    .intro__name::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      animation: lineGrow 0.8s 0.4s both;
+    }
+
+    .intro__tagline {
+      font-family: var(--font-body);
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      font-weight: 300;
+      color: var(--text-soft);
+      letter-spacing: 0.12em;
+      margin-top: 12px;
+    }
+
+    .intro__ornament {
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
+      opacity: 0;
+      animation: fadeInUp 0.6s 0.3s forwards;
+    }
+
+    .intro__ornament--bottom {
+      animation-delay: 0.5s;
+    }
+
+    @keyframes introReveal {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes lineGrow {
+      from {
+        width: 0;
+        opacity: 0;
+      }
+
+      to {
+        width: 60%;
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 3. App Wrapper
+─────────────────────────────── */
+    .app {
+      min-height: 100vh;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .app--hidden {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .app--visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 4. Header
+─────────────────────────────── */
+    .header {
+      position: relative;
+      background: var(--white);
+      padding: clamp(48px, 8vw, 96px) var(--gap) clamp(40px, 6vw, 72px);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .header__bg-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(78, 205, 196, .05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(201, 168, 76, .06) 0%, transparent 40%),
+        repeating-linear-gradient(45deg,
+          transparent,
+          transparent 40px,
+          rgba(201, 168, 76, .015) 40px,
+          rgba(201, 168, 76, .015) 41px);
+      pointer-events: none;
+    }
+
+    .header__inner {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .header__logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header__logo-mark {
+      width: clamp(72px, 10vw, 100px);
+      height: clamp(72px, 10vw, 100px);
+      filter: drop-shadow(0 4px 16px rgba(201, 168, 76, .2));
+      animation: floatLogo 4s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .header__brand {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.05em;
+      line-height: 1.1;
+    }
+
+    .header__subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(0.85rem, 1.8vw, 1rem);
+      font-weight: 300;
+      color: var(--text-soft);
+      letter-spacing: 0.14em;
+      margin-top: 4px;
+    }
+
+    /* Divider */
+    .header__divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: min(400px, 90%);
+    }
+
+    .header__divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .header__divider-line:last-child {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .header__divider-diamond {
+      width: 8px;
+      height: 8px;
+      border: 1.5px solid var(--gold);
+      transform: rotate(45deg);
+      background: var(--gold-pale);
+    }
+
+    /* 5. Search Bar
+─────────────────────────────── */
+    .search-wrapper {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .search-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-bar__icon {
+      position: absolute;
+      right: 18px;
+      width: 18px;
+      height: 18px;
+      color: var(--text-soft);
+      pointer-events: none;
+      transition: color var(--transition-fast);
+      z-index: 1;
+    }
+
+    .search-bar__input {
+      width: 100%;
+      padding: 14px 52px 14px 20px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--text-dark);
+      background: var(--cream);
+      border: 1.5px solid rgba(201, 168, 76, .2);
+      border-radius: 50px;
+      outline: none;
+      direction: rtl;
+      text-align: right;
+      transition: all var(--transition);
+      box-shadow: var(--shadow-card);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-bar__input::placeholder {
+      color: var(--text-soft);
+      font-weight: 300;
+    }
+
+    .search-bar__input:focus {
+      border-color: var(--gold);
+      background: var(--white);
+      box-shadow: var(--shadow-gold), var(--shadow-card);
+    }
+
+    .search-bar__input:focus+.search-bar__icon,
+    .search-bar:focus-within .search-bar__icon {
+      color: var(--gold);
+    }
+
+    /* remove native search clear button */
+    .search-bar__input::-webkit-search-cancel-button {
+      display: none;
+    }
+
+    /* 6. Scroll Cue
+─────────────────────────────── */
+    .scroll-cue {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      animation: bounceCue 2.5s ease-in-out infinite;
+    }
+
+    .scroll-cue__text {
+      font-size: 0.72rem;
+      font-weight: 300;
+      color: var(--text-soft);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .scroll-cue__arrow {
+      width: 20px;
+      height: 30px;
+      opacity: 0.6;
+    }
+
+    .scroll-cue__dot {
+      animation: scrollDot 2.5s ease-in-out infinite;
+    }
+
+    @keyframes bounceCue {
+
+      0%,
+      100% {
+        transform: translateY(0);
+        opacity: 0.7;
+      }
+
+      50% {
+        transform: translateY(6px);
+        opacity: 1;
+      }
+    }
+
+    @keyframes scrollDot {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(8px);
+        opacity: 0;
+      }
+    }
+
+    /* 7. Main / Products Section
+─────────────────────────────── */
+    .main {
+      background: var(--off-white);
+      padding: clamp(48px, 8vw, 96px) var(--gap);
+      position: relative;
+    }
+
+    .main::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--teal) 70%, transparent);
+    }
+
+    .products-section {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* Section Header */
+    .section-header {
+      text-align: center;
+      margin-bottom: clamp(36px, 6vw, 64px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-header__pre {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--teal-dark);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .section-header__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .section-header__ornament {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .section-header__ornament span:not(.diamond) {
+      display: block;
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    .section-header__ornament .diamond {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    /* 8. Products Grid
+─────────────────────────────── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+      gap: var(--gap);
+      list-style: none;
+    }
+
+    /* 9. Product Card
+─────────────────────────────── */
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(201, 168, 76, .1);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform var(--transition), box-shadow var(--transition);
+      animation: cardIn 0.5s both;
+    }
+
+    .product-card:nth-child(1) {
+      animation-delay: .05s;
+    }
+
+    .product-card:nth-child(2) {
+      animation-delay: .10s;
+    }
+
+    .product-card:nth-child(3) {
+      animation-delay: .15s;
+    }
+
+    .product-card:nth-child(4) {
+      animation-delay: .20s;
+    }
+
+    .product-card:nth-child(5) {
+      animation-delay: .25s;
+    }
+
+    .product-card:nth-child(6) {
+      animation-delay: .30s;
+    }
+
+    .product-card:nth-child(7) {
+      animation-delay: .35s;
+    }
+
+    .product-card:nth-child(8) {
+      animation-delay: .40s;
+    }
+
+    .product-card:nth-child(9) {
+      animation-delay: .45s;
+    }
+
+    .product-card:nth-child(10) {
+      animation-delay: .50s;
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(201, 168, 76, .25);
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(201, 168, 76, .04) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Image wrapper */
+    .product-card__image-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: var(--cream);
+    }
+
+    .product-card__image-wrap img {
+      transition: transform 0.55s cubic-bezier(.25, .8, .25, 1);
+      will-change: transform;
+    }
+
+    .product-card:hover .product-card__image-wrap img {
+      transform: scale(1.07);
+    }
+
+    /* Category badge */
+    .product-card__badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 2;
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: 50px;
+      text-transform: uppercase;
+    }
+
+    /* Card Body */
+    .product-card__body {
+      padding: 20px 20px 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .product-card__name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    .product-card__desc {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--text-soft);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .product-card__price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .product-card__price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      font-feature-settings: 'tnum';
+    }
+
+    .product-card__currency {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--text-soft);
+    }
+
+    /* Card Footer */
+    .product-card__footer {
+      padding: 16px 20px 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      border: 1px solid rgba(201, 168, 76, .2);
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-whatsapp::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--teal-dark) 0%, var(--navy) 100%);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .btn-whatsapp:hover::before {
+      opacity: 1;
+    }
+
+    .btn-whatsapp:hover {
+      box-shadow: 0 6px 24px rgba(14, 28, 47, .25), 0 0 0 1px var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp__icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      fill: #25D366;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-whatsapp__text {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Gold accent line on cards */
+    .product-card__accent {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 3px;
+      height: 0;
+      background: linear-gradient(180deg, var(--gold), var(--teal));
+      border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+      transition: height 0.4s cubic-bezier(.25, .8, .25, 1);
+    }
+
+    .product-card:hover .product-card__accent {
+      height: 100%;
+    }
+
+    /* 10. No Results
+─────────────────────────────── */
+    .no-results {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 64px 20px;
+      color: var(--text-soft);
+      font-size: 1rem;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      animation: fadeInUp 0.4s both;
+    }
+
+    .no-results svg {
+      width: 60px;
+      height: 60px;
+      opacity: 0.4;
+    }
+
+    /* 11. Scroll-to-Top Button
+─────────────────────────────── */
+    .scroll-top {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      border: 1px solid rgba(201, 168, 76, .3);
+      box-shadow: 0 4px 16px rgba(14, 28, 47, .25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      transition: all var(--transition);
+      opacity: 0;
+      transform: translateY(16px) scale(.9);
+    }
+
+    .scroll-top.scroll-top--visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .scroll-top:hover {
+      background: var(--navy-mid);
+      box-shadow: 0 8px 24px rgba(14, 28, 47, .35), var(--shadow-gold);
+      transform: translateY(-3px) scale(1.05);
+    }
+
+    .scroll-top svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2;
+    }
+
+    /* 12. Footer
+─────────────────────────────── */
+    .footer {
+      background: var(--navy);
+      padding: clamp(32px, 5vw, 56px) var(--gap);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--teal) 70%, transparent);
+    }
+
+    .footer::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(78, 205, 196, .06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .footer__inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer__logo-mark {
+      width: 44px;
+      height: 44px;
+      opacity: 0.8;
+    }
+
+    .footer__brand {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    .footer__copy {
+      font-size: 0.78rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, .35);
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+
+    /* 13. Utility Animations
+─────────────────────────────── */
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(201, 168, 76, .3);
+      }
+
+      50% {
+        box-shadow: 0 0 0 8px rgba(201, 168, 76, 0);
+      }
+    }
+
+    /* 14. Responsive Breakpoints
+─────────────────────────────── */
+    @media (max-width: 768px) {
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+      }
+
+      .scroll-top {
+        bottom: 20px;
+        left: 20px;
+        width: 44px;
+        height: 44px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header__brand {
+        font-size: 2.2rem;
+      }
+
+      .product-card__body {
+        padding: 16px 16px 0;
+      }
+
+      .product-card__footer {
+        padding: 12px 16px 16px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .products-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* 15. Focus-visible Accessibility
+─────────────────────────────── */
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* 16. Selection Color
+─────────────────────────────── */
+    ::selection {
+      background: rgba(201, 168, 76, .2);
+      color: var(--navy);
+    }
+  </style>
+</body>
+
+</html>
